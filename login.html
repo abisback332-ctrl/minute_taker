@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Minute Taker - Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------------- Global Styles ---------------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f5f7fa;
+    }
+
+    /* ---------------- Login Card ---------------- */
+    .login-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .login-card h1 {
+      text-align: center;
+      color: #202124;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .login-card p {
+      text-align: center;
+      color: #5f6368;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #dadce0;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #1a73e8;
+    }
+
+    /* ---------------- Buttons ---------------- */
+    .btn {
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .btn-login {
+      background-color: #1a73e8;
+      color: white;
+    }
+
+    .btn-login:hover {
+      background-color: #1765c1;
+    }
+
+    .btn-google {
+      background-color: #f5f5f5;
+      color: #202124;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-google:hover {
+      background-color: #e8e8e8;
+    }
+
+    .btn-create {
+      background: none;
+      color: #1a73e8;
+      border: 1px solid #1a73e8;
+      margin-top: 10px;
+    }
+
+    .btn-create:hover {
+      background: #e8f0fe;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <h1>My Minute Taker</h1>
+    <p>Login to your account</p>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="btn btn-login" onclick="signIn()">Sign In</button>
+
+    <button class="btn btn-google">
+      <img src="https://img.icons8.com/color/16/google-logo.png" alt="Google Logo">
+      Sign in with Google
+    </button>
+
+    <button class="btn btn-create" onclick="createAccount()">Create New Account</button>
+  </div>
+
+  <script>
+    function signIn() {
+      // Navigate to home page/dashboard
+      window.location.href = 'home.html'; // Make sure home.html exists in same folder
+    }
+
+    function createAccount() {
+      alert("Redirect to account creation page (not implemented)");
+    }
+  </script>
+
+</body>
+</html>

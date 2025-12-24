@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Recording - My Minute Taker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Navbar */
+  nav {
+    background: #ffffff;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  nav h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #202124;
+  }
+
+  nav button {
+    padding: 10px 20px;
+    background: #ea4335;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  nav button:hover {
+    background: #c52b1f;
+  }
+
+  /* Container centers the card perfectly */
+  .container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* Card */
+  .card-start {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 60px 80px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .card-start h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #202124;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .card-start button {
+    padding: 18px 50px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #1a73e8;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.2s;
+  }
+
+  .card-start button:hover {
+    background: #1765c1;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>My Minute Taker</h1>
+    <button onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+  </nav>
+
+  <div class="container">
+    <div class="card-start">
+      <h2><i class="fas fa-microphone"></i> Start a Recording Meeting</h2>
+      <button onclick="startLiveRecording()"><i class="fas fa-circle"></i> Start Recording</button>
+    </div>
+  </div>
+
+<script>
+  function startLiveRecording() {
+    // Go to the live recording page
+    window.location.href = 'live-recording.html';
+  }
+
+  function goBack() {
+    // Go back to home page
+    window.location.href = 'home.html';
+  }
+</script>
+
+</body>
+</html>

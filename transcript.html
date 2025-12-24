@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transcript - My Minute Taker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Basic Styles */
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    nav {
+      width: 100%;
+      background: #ffffff;
+      padding: 15px 50px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    nav h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #202124;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .transcript-card {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    .transcript-card h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .transcript-content {
+      max-height: 500px;
+      overflow-y: auto;
+      line-height: 1.6;
+      font-size: 1rem;
+      padding-right: 10px;
+    }
+
+    .timestamp {
+      color: #5f6368;
+      font-size: 0.9rem;
+      margin-right: 10px;
+    }
+
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .summarize-btn { background: #1a73e8; color: #fff; }
+    .summarize-btn:hover { background: #155ab6; }
+    .translate-btn { background: #34a853; color: #fff; }
+    .translate-btn:hover { background: #2a7a3c; }
+    .save-btn { background: #fbbc05; color: #202124; }
+    .save-btn:hover { background: #e0a800; }
+
+    /* Notification styles (removed notification) */
+    /* .notification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #34a853;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+      transition: opacity 0.3s ease;
+    } */
+    
+    @media(max-width:768px) {
+      .transcript-card { padding: 30px 20px; }
+      .actions { flex-direction: column; gap: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <h1>My Minute Taker</h1>
+  </nav>
+
+  <div class="container">
+    <div class="transcript-card">
+      <h2>Transcript</h2>
+      <div class="transcript-content" id="transcriptContent"></div>
+      <div class="actions">
+        <button class="summarize-btn" onclick="goSummary()"><i class="fas fa-align-left"></i> Summarize</button>
+        <button class="translate-btn" onclick="goTranslate()"><i class="fas fa-language"></i> Translate</button>
+        <button class="save-btn" onclick="saveTranscript()"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Removed notification div -->
+  <!-- <div class="notification" id="notification">
+    Saved Successfully!
+  </div> -->
+
+  <script>
+    const dummyTranscript = [
+      { time: '00:00', text: 'Assalam o Alaikum everyone, welcome to today\'s meeting.' },
+      { time: '00:15', text: 'Aaj hum discuss karenge project ke updates aur next steps.' },
+      { time: '00:40', text: 'First task is regarding the frontend development.' },
+      { time: '01:05', text: 'Backend team bhi apni progress share karegi.' },
+      { time: '01:30', text: 'Kya kisi ko koi challenge face ho raha hai ab tak?' },
+      { time: '01:50', text: 'Let\'s ensure we follow the deadlines strictly.' },
+      { time: '02:20', text: 'Next we will talk about testing and QA processes.' },
+      { time: '02:50', text: 'Client feedback ke points ko bhi address karna hoga.' },
+      { time: '03:20', text: 'Deployment schedule finalize karna baki hai.' },
+      { time: '03:50', text: 'Koi aur suggestions ya concerns?' },
+      { time: '04:10', text: 'Meeting khatam karne se pehle, action items recap kar lete hain.' },
+      { time: '04:40', text: 'Shukriya sab ko for attending, see you next week!' }
+    ];
+
+    const transcriptContentDiv = document.getElementById('transcriptContent');
+    let savedTranscript = JSON.parse(localStorage.getItem('currentTranscript'));
+
+    if (!savedTranscript) {
+      localStorage.setItem('currentTranscript', JSON.stringify(dummyTranscript));
+      savedTranscript = dummyTranscript;
+    }
+
+    function renderTranscript(transcript) {
+      transcriptContentDiv.innerHTML = '';
+      transcript.forEach(item => {
+        const p = document.createElement('p');
+        p.innerHTML = `<span class="timestamp">[${item.time}]</span> ${item.text}`;
+        transcriptContentDiv.appendChild(p);
+      });
+    }
+
+    renderTranscript(savedTranscript);
+
+    function goSummary() {
+      window.location.href = 'summary.html';
+    }
+
+    function goTranslate() {
+      window.location.href = 'translate.html';
+    }
+
+    function saveTranscript() {
+      // Save the transcript
+      const newRecord = {
+        title: 'Team Meeting - ' + new Date().toLocaleDateString(),
+        date: new Date().toLocaleDateString()
+      };
+
+      // Store saved file in localStorage
+      const previousRecords = JSON.parse(localStorage.getItem('previousRecords')) || [];
+      previousRecords.push(newRecord);
+      localStorage.setItem('previousRecords', JSON.stringify(previousRecords));
+
+      // Redirect to the meeting title page immediately after saving
+      window.location.href = 'meetingtitle.html';  // Redirect to meetingtitle.html
+    }
+  </script>
+
+</body>
+</html>

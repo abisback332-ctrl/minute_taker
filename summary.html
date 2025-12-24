@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meeting Summary - My Minute Taker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  nav {
+    width: 100%;
+    background: #ffffff;
+    padding: 15px 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  nav h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #202124;
+    margin: 0;
+  }
+
+  .container {
+    flex: 1;
+    padding: 30px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  .meeting-title {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #202124;
+  }
+
+  .summary-card {
+    background: #ffffff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+
+  .summary-card ul {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 1rem;
+    color: #202124;
+  }
+
+  .summary-card ul li {
+    margin-bottom: 12px;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 20px;
+  }
+
+  .action-buttons button {
+    padding: 14px 35px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .back-btn {
+    background: #e8eaed;
+    color: #202124;
+  }
+
+  .back-btn:hover {
+    background: #d2d4d8;
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <h1>My Minute Taker</h1>
+  </nav>
+
+  <div class="container">
+    <div class="meeting-title">Meeting Summary: Project Planning & Sprint Update</div>
+
+    <div class="summary-card">
+      <ul>
+        <li>Frontend mockups completed and ready for review.</li>
+        <li>Backend API integration is set and ready for testing.</li>
+        <li>Database schema updated for new sprint requirements.</li>
+        <li>Tasks assigned: frontend, backend, QA, and documentation.</li>
+        <li>Next sprint deadline set for 15th November.</li>
+        <li>Team instructed to notify any issues promptly via Slack or email.</li>
+        <li>Feedback session to improve workflow scheduled.</li>
+        <li>Client feedback to be incorporated in UI redesign.</li>
+        <li>Performance optimization and caching strategies planned.</li>
+        <li>QA checklist and client demo presentation preparation noted.</li>
+      </ul>
+    </div>
+
+    <div class="action-buttons">
+      <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back to Transcript</button>
+    </div>
+  </div>
+
+<script>
+  function goBack() {
+    window.location.href = 'transcript.html';
+  }
+</script>
+
+</body>
+</html>
